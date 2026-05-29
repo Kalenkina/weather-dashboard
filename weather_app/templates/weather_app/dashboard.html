@@ -1,0 +1,78 @@
+{% extends "weather_app/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <select class="city-select" id="citySelect">
+      <option value="Almaty">Алматы</option>
+      <option value="Shymkent">Шымкент</option>
+    </select>
+
+    <div class="logo">☁ weather</div>
+  </div>
+
+  <div class="weather-main">
+
+    <div class="weather-left">
+      <div class="weather-icon" id="weatherIcon">☁</div>
+
+      <div>
+        <div class="temp" id="temp">--°C</div>
+        <div class="wind" id="wind">Скорость ветра: -- km/h</div>
+      </div>
+    </div>
+
+    <div class="weather-info">
+      <div class="info-box">
+        <span>Влажность</span>
+        <span id="humidity">--%</span>
+      </div>
+
+      <div class="info-box">
+        <span>Облачность</span>
+        <span id="cloudiness">--%</span>
+      </div>
+
+      <div class="info-box">
+        <span>Давление</span>
+        <span id="pressure">-- hPa</span>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>Следующие 24 часа</h2>
+  <div class="hourly" id="hourly"></div>
+
+  <h2>Прогноз</h2>
+  <div class="forecast" id="weekly"></div>
+
+  <div class="chart">
+    <div class="chart-title">METEOGRAM</div>
+
+    <div class="menu">
+      <a class="active">Температура</a>
+      <a>Влажность</a>
+      <a>Осадки</a>
+      <a>Порыв ветра</a>
+    </div>
+
+    <div class="chart-wrapper">
+      <canvas id="meteogramChart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart">
+    <div class="chart-title">Качество воздуха (AQI)</div>
+    <div class="chart-wrapper">
+      <canvas id="aqiChart"></canvas>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
